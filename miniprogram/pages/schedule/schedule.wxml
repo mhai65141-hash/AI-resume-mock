@@ -1,0 +1,32 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="eyebrow">Decision Layer</view>
+    <view class="card-title">多面试不只是准备内容，更是准备顺序。</view>
+    <view class="card-subtitle">这一页强调的是取舍逻辑：哪些岗位值得今天投入，哪些可以延后，哪些不必消耗精力。</view>
+  </view>
+
+  <view class="section-title">优先级判断</view>
+  <view class="section-kicker">把多场面试的决策显性化，方便你向面试官讲产品思路。</view>
+  <view class="panel">
+    <view class="eyebrow">Priority Matrix</view>
+    <view class="divider"></view>
+    <view wx:for="{{jobs}}" wx:key="id" class="row-between schedule-row" data-id="{{item.id}}" bindtap="goToJobDetail">
+      <view>
+        <view class="card-title" style="font-size: 28rpx;">{{item.company}} · {{item.title}}</view>
+        <view class="card-subtitle">{{item.interviewDate}} · 匹配度 {{item.matchScore}}</view>
+      </view>
+      <view class="tag {{item.status === '建议延期' ? 'warn' : ''}} {{item.status === '建议放弃' ? 'danger' : ''}}">{{item.status}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">未来 3 到 7 天</view>
+  <view class="section-kicker">把行动建议切成逐日任务，比给一大段分析更适合求职者执行。</view>
+  <view class="panel timeline">
+    <view wx:for="{{schedule.dailyPlan}}" wx:key="date" class="timeline-item">
+      <view class="card-title" style="font-size: 28rpx;">{{item.title}} · {{item.date}}</view>
+      <view class="bullet-list" style="margin-top: 10rpx;">
+        <view wx:for="{{item.tasks}}" wx:key="*this" class="bullet-item">{{item}}</view>
+      </view>
+    </view>
+  </view>
+</view>

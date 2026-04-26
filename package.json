@@ -1,0 +1,10 @@
+{
+  "name": "ai-job-war-room",
+  "version": "1.1.0",
+  "private": true,
+  "description": "AI interview copilot mini program prototype with local OpenAI proxy.",
+  "scripts": {
+    "start": "python3 -m http.server 4173",
+    "dev:api": "node server.js"
+  }
+}

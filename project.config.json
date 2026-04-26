@@ -1,0 +1,15 @@
+{
+  "appid": "touristappid",
+  "projectname": "ai-job-war-room",
+  "description": "AI 求职作战室微信小程序原型",
+  "compileType": "miniprogram",
+  "miniprogramRoot": "miniprogram/",
+  "setting": {
+    "urlCheck": false,
+    "es6": true,
+    "postcss": true,
+    "minified": false,
+    "enhance": true
+  },
+  "condition": {}
+}

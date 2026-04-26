@@ -1,0 +1,11 @@
+.schedule-row {
+  margin-bottom: 18rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid rgba(49, 93, 71, 0.08);
+}
+
+.schedule-row:last-child {
+  margin-bottom: 0;
+  border-bottom: 0;
+  padding-bottom: 0;
+}

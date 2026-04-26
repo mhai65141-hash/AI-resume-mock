@@ -1,0 +1,39 @@
+<view class="page-shell">
+  <view class="profile-card">
+    <view class="card-title">长期记忆档案</view>
+    <view class="card-subtitle">后续所有 JD 分析和排期建议都会基于这份资料。</view>
+
+    <view class="section-title" style="font-size: 28rpx;">基本信息</view>
+    <text class="field-label">姓名</text>
+    <input class="field-input" value="{{profile.name}}" data-field="name" bindinput="handleInput" placeholder="请输入姓名" />
+    <view class="spacer-16"></view>
+    <text class="field-label">目标岗位</text>
+    <input class="field-input" value="{{profile.targetRolesText}}" data-field="targetRolesText" bindinput="handleInput" placeholder="如：AI 产品经理、增长产品经理" />
+    <view class="spacer-16"></view>
+    <text class="field-label">教育背景</text>
+    <textarea class="field-textarea" value="{{profile.education}}" data-field="education" bindinput="handleInput" placeholder="请输入教育背景" />
+
+    <view class="section-title" style="font-size: 28rpx;">经历与项目</view>
+    <text class="field-label">工作/实习经历（每行一条）</text>
+    <textarea class="field-textarea" value="{{profile.experiencesText}}" data-field="experiencesText" bindinput="handleInput" />
+    <view class="spacer-16"></view>
+    <text class="field-label">项目经历（每行一条）</text>
+    <textarea class="field-textarea" value="{{profile.projectsText}}" data-field="projectsText" bindinput="handleInput" />
+    <view class="spacer-16"></view>
+    <text class="field-label">技能标签</text>
+    <input class="field-input" value="{{profile.skillsText}}" data-field="skillsText" bindinput="handleInput" placeholder="如：Prompt 设计、数据分析" />
+
+    <view class="section-title" style="font-size: 28rpx;">偏好设置</view>
+    <text class="field-label">目标行业</text>
+    <input class="field-input" value="{{profile.preferredIndustryText}}" data-field="preferredIndustryText" bindinput="handleInput" />
+    <view class="spacer-16"></view>
+    <text class="field-label">目标城市</text>
+    <input class="field-input" value="{{profile.preferredCityText}}" data-field="preferredCityText" bindinput="handleInput" />
+    <view class="spacer-16"></view>
+    <text class="field-label">求职优先级原则</text>
+    <textarea class="field-textarea" value="{{profile.jobPriority}}" data-field="jobPriority" bindinput="handleInput" />
+
+    <view class="spacer-16"></view>
+    <button class="btn-primary" bindtap="saveProfile">保存档案</button>
+  </view>
+</view>

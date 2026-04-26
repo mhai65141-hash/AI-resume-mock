@@ -1,0 +1,28 @@
+<view class="page-shell">
+  <view class="profile-card">
+    <view class="card-title">新增岗位</view>
+    <view class="card-subtitle">先用 mock AI 分析，后续可替换成真实模型接口。</view>
+
+    <view class="section-title" style="font-size: 28rpx;">岗位信息</view>
+    <text class="field-label">公司名</text>
+    <input class="field-input" value="{{form.company}}" data-field="company" bindinput="handleInput" placeholder="如：星图智能" />
+    <view class="spacer-16"></view>
+    <text class="field-label">岗位名</text>
+    <input class="field-input" value="{{form.title}}" data-field="title" bindinput="handleInput" placeholder="如：AI 产品经理" />
+    <view class="spacer-16"></view>
+    <text class="field-label">面试日期</text>
+    <input class="field-input" value="{{form.interviewDate}}" data-field="interviewDate" bindinput="handleInput" placeholder="如：2026-05-06 15:00" />
+    <view class="spacer-16"></view>
+    <text class="field-label">面试轮次</text>
+    <input class="field-input" value="{{form.interviewRound}}" data-field="interviewRound" bindinput="handleInput" placeholder="如：一面 / HR 面" />
+    <view class="spacer-16"></view>
+    <text class="field-label">兴趣度（1-5）</text>
+    <input class="field-input" value="{{form.interestLevel}}" data-field="interestLevel" bindinput="handleInput" placeholder="3" />
+    <view class="spacer-16"></view>
+    <text class="field-label">JD 原文</text>
+    <textarea class="field-textarea" value="{{form.jdText}}" data-field="jdText" bindinput="handleInput" placeholder="请粘贴岗位 JD" />
+
+    <view class="spacer-16"></view>
+    <button class="btn-primary" loading="{{submitting}}" bindtap="submitJob">生成分析</button>
+  </view>
+</view>

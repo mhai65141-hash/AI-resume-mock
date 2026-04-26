@@ -1,0 +1,85 @@
+<view class="page-shell">
+  <view class="hero-card">
+    <view class="eyebrow">AI Interview Copilot</view>
+    <view class="row-between">
+      <view>
+        <view class="card-title">你好，{{profile.name || '候选人'}}</view>
+        <view class="card-subtitle">把简历记忆、JD 分析和面试排期放到一个作战面板里。</view>
+      </view>
+      <button class="btn-primary" size="mini" bindtap="goToAddJob">新增岗位</button>
+    </view>
+
+    <view class="grid-two" style="margin-top: 24rpx;">
+      <view class="metric">
+        <text class="metric-label">优先准备</text>
+        <text class="metric-value">{{priorityCount}}</text>
+      </view>
+      <view class="metric">
+        <text class="metric-label">目标方向</text>
+        <text class="metric-value" style="font-size: 28rpx;">{{profile.targetRoles[0]}}</text>
+      </view>
+    </view>
+
+    <view class="mini-stat-row">
+      <view class="mini-stat">
+        <view class="mini-stat-label">需重新评估</view>
+        <view class="mini-stat-value">{{delayCount}}</view>
+      </view>
+      <view class="mini-stat">
+        <view class="mini-stat-label">已记忆技能</view>
+        <view class="mini-stat-value">{{profile.skills.length}}</view>
+      </view>
+    </view>
+
+    <view class="chip-row">
+      <view wx:for="{{profile.skills}}" wx:key="*this" class="outline-chip">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">今日建议</view>
+  <view class="section-kicker">把今天真正该做的事前置，而不是平铺所有岗位。</view>
+  <view class="panel">
+    <view wx:if="{{schedule.dailyPlan.length}}">
+      <view class="eyebrow">Today Focus</view>
+      <view class="card-title">{{schedule.dailyPlan[0].title}}</view>
+      <view class="divider"></view>
+      <view class="bullet-list">
+        <view wx:for="{{schedule.dailyPlan[0].tasks}}" wx:key="*this" class="bullet-item">{{item}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">最近面试</view>
+  <view class="section-kicker">最先准备的不是最喜欢的岗位，而是最近且值得投入的岗位。</view>
+  <view class="job-card" wx:if="{{nextInterview}}" bindtap="goToJobDetail" data-id="{{nextInterview.id}}">
+    <view class="eyebrow">Nearest Interview</view>
+    <view class="row-between">
+      <view>
+        <view class="card-title">{{nextInterview.company}} · {{nextInterview.title}}</view>
+        <view class="card-subtitle">{{nextInterview.interviewDate}} · {{nextInterview.interviewRound}}</view>
+      </view>
+      <view class="tag">{{nextInterview.status}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="card-subtitle">{{nextInterview.summary}}</view>
+    <view class="chip-row">
+      <view wx:for="{{nextInterview.focusTopics}}" wx:key="*this" class="outline-chip">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">高优先级岗位</view>
+  <view class="section-kicker">适合在面试中展示“我如何做多岗位优先级判断”。</view>
+  <view class="list">
+    <view class="job-card" wx:for="{{jobs}}" wx:key="id" bindtap="goToJobDetail" data-id="{{item.id}}">
+      <view class="row-between">
+        <view class="card-title">{{item.company}}</view>
+        <view class="tag {{item.status === '建议延期' ? 'warn' : ''}} {{item.status === '建议放弃' ? 'danger' : ''}}">{{item.status}}</view>
+      </view>
+      <view class="card-subtitle">{{item.title}} · 匹配度 {{item.matchScore}}</view>
+      <view class="card-subtitle">{{item.interviewDate}}</view>
+      <view class="chip-row">
+        <view wx:for="{{item.focusTopics}}" wx:key="*this" class="outline-chip">{{item}}</view>
+      </view>
+    </view>
+  </view>
+</view>

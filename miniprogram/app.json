@@ -1,0 +1,43 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/jobs/jobs",
+    "pages/schedule/schedule",
+    "pages/profile/profile",
+    "pages/job-detail/job-detail",
+    "pages/add-job/add-job"
+  ],
+  "window": {
+    "navigationBarTitleText": "AI 求职作战室",
+    "navigationBarBackgroundColor": "#f7f6f2",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f1ea",
+    "backgroundTextStyle": "light"
+  },
+  "tabBar": {
+    "color": "#8b8878",
+    "selectedColor": "#264436",
+    "backgroundColor": "#fffdf7",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/jobs/jobs",
+        "text": "岗位"
+      },
+      {
+        "pagePath": "pages/schedule/schedule",
+        "text": "排期"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "档案"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,29 @@
+<view class="page-shell">
+  <scroll-view scroll-x class="tag-row">
+    <view
+      wx:for="{{filters}}"
+      wx:key="*this"
+      class="tag {{filter === item ? '' : 'info'}}"
+      data-filter="{{item}}"
+      bindtap="changeFilter"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+  <view class="spacer-16"></view>
+  <button class="btn-primary" bindtap="goToAddJob">新增岗位</button>
+
+  <view class="section-title">岗位卡片</view>
+  <view class="list">
+    <view class="job-card" wx:for="{{jobs}}" wx:key="id" data-id="{{item.id}}" bindtap="goToJobDetail">
+      <view class="row-between">
+        <view class="card-title">{{item.company}} · {{item.title}}</view>
+        <view class="tag {{item.status === '建议延期' ? 'warn' : ''}} {{item.status === '建议放弃' ? 'danger' : ''}}">{{item.status}}</view>
+      </view>
+      <view class="card-subtitle">{{item.interviewDate}} · {{item.interviewRound}}</view>
+      <view class="card-subtitle">匹配度 {{item.matchScore}} / 100</view>
+      <view class="card-subtitle">{{item.summary}}</view>
+    </view>
+  </view>
+</view>

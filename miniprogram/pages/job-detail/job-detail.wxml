@@ -1,0 +1,74 @@
+<view class="page-shell" wx:if="{{job}}">
+  <view class="hero-card">
+    <view class="eyebrow">Role Brief</view>
+    <view class="row-between">
+      <view>
+        <view class="card-title">{{job.company}} · {{job.title}}</view>
+        <view class="card-subtitle">{{job.interviewDate}} · {{job.interviewRound}}</view>
+      </view>
+      <view class="tag">{{job.status}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="card-subtitle">{{job.summary}}</view>
+    <view class="mini-stat-row">
+      <view class="mini-stat">
+        <view class="mini-stat-label">匹配度</view>
+        <view class="mini-stat-value">{{job.matchScore}}</view>
+      </view>
+      <view class="mini-stat">
+        <view class="mini-stat-label">兴趣度</view>
+        <view class="mini-stat-value">{{job.interestLevel}} / 5</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section-title">匹配分析</view>
+  <view class="section-kicker">这部分用来回答：为什么我要优先准备这场面试。</view>
+  <view class="panel">
+    <view class="eyebrow">Strengths</view>
+    <view class="bullet-list">
+      <view wx:for="{{job.strengths}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="eyebrow">Gaps</view>
+    <view class="bullet-list">
+      <view wx:for="{{job.gaps}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+    <view class="divider"></view>
+    <view class="eyebrow">Risks</view>
+    <view class="bullet-list">
+      <view wx:for="{{job.risks}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">重点补足</view>
+  <view class="section-kicker">把“还差什么”明确成可以准备的知识点。</view>
+  <view class="panel">
+    <view class="tag-row">
+      <view wx:for="{{job.focusTopics}}" wx:key="*this" class="tag">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">高频问题</view>
+  <view class="section-kicker">优先准备最可能被追问、又最能暴露短板的问题。</view>
+  <view class="panel">
+    <view class="bullet-list">
+      <view wx:for="{{job.probableQuestions}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">回答建议</view>
+  <view class="section-kicker">回答不要只背答案，要讲场景、取舍和评估方式。</view>
+  <view class="panel">
+    <view class="bullet-list">
+      <view wx:for="{{job.answerTips}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+  </view>
+
+  <view class="section-title">可反问面试官</view>
+  <view class="panel">
+    <view class="bullet-list">
+      <view wx:for="{{job.askBack}}" wx:key="*this" class="bullet-item">{{item}}</view>
+    </view>
+  </view>
+</view>

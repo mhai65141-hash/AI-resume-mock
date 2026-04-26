@@ -1,0 +1,9 @@
+{
+  "desc": "AI 求职作战室站点地图",
+  "rules": [
+    {
+      "action": "allow",
+      "page": "*"
+    }
+  ]
+}
